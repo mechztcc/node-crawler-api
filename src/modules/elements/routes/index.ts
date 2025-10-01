@@ -23,4 +23,12 @@ elementsRouter.post(
   )
 );
 
+elementsRouter.get(
+  "/find-elements",
+  authenticateUser,
+  asyncHandler((req: Request, res: Response) =>
+    elementsController.findElements(req, res)
+  )
+);
+
 export default elementsRouter;
